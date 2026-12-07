@@ -32,7 +32,7 @@ jobs:
         run: python -m  pytest -v
 
       - name: Check test coverage
-        run: pyhton -m pytest --cov=app --cov-report=term-missing
+        run: python -m pytest --cov=app --cov-report=term-missing
 
       - name: Check code quality
         run: ruff check .
