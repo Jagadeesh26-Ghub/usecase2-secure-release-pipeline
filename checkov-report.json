@@ -1,0 +1,1586 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_93",
+                "bc_check_id": "BC_AWS_S3_24",
+                "check_name": "Ensure S3 bucket policy does not lockout all but root user. (Prevent lockouts needing root account fixes)",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        2,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        3,
+                        "  bucket = \"usecase2-secure-demo-bucket\"\n"
+                    ],
+                    [
+                        4,
+                        "\n"
+                    ],
+                    [
+                        5,
+                        "  # Not required for this standalone demo\n"
+                    ],
+                    [
+                        6,
+                        "  #checkov:skip=CKV2_AWS_62:Notifications require an additional AWS service\n"
+                    ],
+                    [
+                        7,
+                        "  #checkov:skip=CKV_AWS_18:Access logging requires a separate logging bucket\n"
+                    ],
+                    [
+                        8,
+                        "  #checkov:skip=CKV_AWS_144:Cross-region replication requires a destination bucket and IAM role\n"
+                    ],
+                    [
+                        9,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                "repo_file_path": "/terraform/main.tf",
+                "file_line_range": [
+                    2,
+                    9
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3ProtectAgainstPolicyLockout",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-24",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_53",
+                "bc_check_id": "BC_AWS_S3_19",
+                "check_name": "Ensure S3 bucket has block public ACLS enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "block_public_acls"
+                    ]
+                },
+                "code_block": [
+                    [
+                        30,
+                        "resource \"aws_s3_bucket_public_access_block\" \"public_access\" {\n"
+                    ],
+                    [
+                        31,
+                        "  bucket = aws_s3_bucket.secure_bucket.id\n"
+                    ],
+                    [
+                        32,
+                        "\n"
+                    ],
+                    [
+                        33,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        34,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        35,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        36,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        37,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                "repo_file_path": "/terraform/main.tf",
+                "file_line_range": [
+                    30,
+                    37
+                ],
+                "resource": "aws_s3_bucket_public_access_block.public_access",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3BlockPublicACLs",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-19",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_56",
+                "bc_check_id": "BC_AWS_S3_22",
+                "check_name": "Ensure S3 bucket has 'restrict_public_buckets' enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "restrict_public_buckets"
+                    ]
+                },
+                "code_block": [
+                    [
+                        30,
+                        "resource \"aws_s3_bucket_public_access_block\" \"public_access\" {\n"
+                    ],
+                    [
+                        31,
+                        "  bucket = aws_s3_bucket.secure_bucket.id\n"
+                    ],
+                    [
+                        32,
+                        "\n"
+                    ],
+                    [
+                        33,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        34,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        35,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        36,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        37,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                "repo_file_path": "/terraform/main.tf",
+                "file_line_range": [
+                    30,
+                    37
+                ],
+                "resource": "aws_s3_bucket_public_access_block.public_access",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3RestrictPublicBuckets",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-22",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_55",
+                "bc_check_id": "BC_AWS_S3_21",
+                "check_name": "Ensure S3 bucket has ignore public ACLs enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "ignore_public_acls"
+                    ]
+                },
+                "code_block": [
+                    [
+                        30,
+                        "resource \"aws_s3_bucket_public_access_block\" \"public_access\" {\n"
+                    ],
+                    [
+                        31,
+                        "  bucket = aws_s3_bucket.secure_bucket.id\n"
+                    ],
+                    [
+                        32,
+                        "\n"
+                    ],
+                    [
+                        33,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        34,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        35,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        36,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        37,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                "repo_file_path": "/terraform/main.tf",
+                "file_line_range": [
+                    30,
+                    37
+                ],
+                "resource": "aws_s3_bucket_public_access_block.public_access",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3IgnorePublicACLs",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-21",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_54",
+                "bc_check_id": "BC_AWS_S3_20",
+                "check_name": "Ensure S3 bucket has block public policy enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": [
+                        "block_public_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        30,
+                        "resource \"aws_s3_bucket_public_access_block\" \"public_access\" {\n"
+                    ],
+                    [
+                        31,
+                        "  bucket = aws_s3_bucket.secure_bucket.id\n"
+                    ],
+                    [
+                        32,
+                        "\n"
+                    ],
+                    [
+                        33,
+                        "  block_public_acls       = true\n"
+                    ],
+                    [
+                        34,
+                        "  block_public_policy     = true\n"
+                    ],
+                    [
+                        35,
+                        "  ignore_public_acls      = true\n"
+                    ],
+                    [
+                        36,
+                        "  restrict_public_buckets = true\n"
+                    ],
+                    [
+                        37,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                "repo_file_path": "/terraform/main.tf",
+                "file_line_range": [
+                    30,
+                    37
+                ],
+                "resource": "aws_s3_bucket_public_access_block.public_access",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3BlockPublicPolicy",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-20",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_19",
+                "bc_check_id": "BC_AWS_S3_14",
+                "check_name": "Ensure all data stored in the S3 bucket is securely encrypted at rest",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 9,
+                                "__start_line__": 2,
+                                "bucket": [
+                                    "usecase2-secure-demo-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        2,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        3,
+                        "  bucket = \"usecase2-secure-demo-bucket\"\n"
+                    ],
+                    [
+                        4,
+                        "\n"
+                    ],
+                    [
+                        5,
+                        "  # Not required for this standalone demo\n"
+                    ],
+                    [
+                        6,
+                        "  #checkov:skip=CKV2_AWS_62:Notifications require an additional AWS service\n"
+                    ],
+                    [
+                        7,
+                        "  #checkov:skip=CKV_AWS_18:Access logging requires a separate logging bucket\n"
+                    ],
+                    [
+                        8,
+                        "  #checkov:skip=CKV_AWS_144:Cross-region replication requires a destination bucket and IAM role\n"
+                    ],
+                    [
+                        9,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                "repo_file_path": "/terraform/main.tf",
+                "file_line_range": [
+                    2,
+                    9
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            19,
+                            "resource \"aws_s3_bucket_server_side_encryption_configuration\" \"encryption\" {\n"
+                        ],
+                        [
+                            20,
+                            "  bucket = aws_s3_bucket.secure_bucket.id\n"
+                        ],
+                        [
+                            21,
+                            "\n"
+                        ],
+                        [
+                            22,
+                            "  rule {\n"
+                        ],
+                        [
+                            23,
+                            "    apply_server_side_encryption_by_default {\n"
+                        ],
+                        [
+                            24,
+                            "      sse_algorithm     = \"aws:kms\"\n"
+                        ],
+                        [
+                            25,
+                            "      kms_master_key_id = \"alias/aws/s3\"\n"
+                        ],
+                        [
+                            26,
+                            "    }\n"
+                        ],
+                        [
+                            27,
+                            "  }\n"
+                        ],
+                        [
+                            28,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "/main.tf",
+                    "file_line_range": [
+                        19,
+                        28
+                    ],
+                    "resource": "aws_s3_bucket_server_side_encryption_configuration.encryption",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-14-data-encrypted-at-rest",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_145",
+                "bc_check_id": "BC_AWS_GENERAL_56",
+                "check_name": "Ensure that S3 buckets are encrypted with KMS by default",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 9,
+                                "__start_line__": 2,
+                                "bucket": [
+                                    "usecase2-secure-demo-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        2,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        3,
+                        "  bucket = \"usecase2-secure-demo-bucket\"\n"
+                    ],
+                    [
+                        4,
+                        "\n"
+                    ],
+                    [
+                        5,
+                        "  # Not required for this standalone demo\n"
+                    ],
+                    [
+                        6,
+                        "  #checkov:skip=CKV2_AWS_62:Notifications require an additional AWS service\n"
+                    ],
+                    [
+                        7,
+                        "  #checkov:skip=CKV_AWS_18:Access logging requires a separate logging bucket\n"
+                    ],
+                    [
+                        8,
+                        "  #checkov:skip=CKV_AWS_144:Cross-region replication requires a destination bucket and IAM role\n"
+                    ],
+                    [
+                        9,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                "repo_file_path": "/terraform/main.tf",
+                "file_line_range": [
+                    2,
+                    9
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            19,
+                            "resource \"aws_s3_bucket_server_side_encryption_configuration\" \"encryption\" {\n"
+                        ],
+                        [
+                            20,
+                            "  bucket = aws_s3_bucket.secure_bucket.id\n"
+                        ],
+                        [
+                            21,
+                            "\n"
+                        ],
+                        [
+                            22,
+                            "  rule {\n"
+                        ],
+                        [
+                            23,
+                            "    apply_server_side_encryption_by_default {\n"
+                        ],
+                        [
+                            24,
+                            "      sse_algorithm     = \"aws:kms\"\n"
+                        ],
+                        [
+                            25,
+                            "      kms_master_key_id = \"alias/aws/s3\"\n"
+                        ],
+                        [
+                            26,
+                            "    }\n"
+                        ],
+                        [
+                            27,
+                            "  }\n"
+                        ],
+                        [
+                            28,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "/main.tf",
+                    "file_line_range": [
+                        19,
+                        28
+                    ],
+                    "resource": "aws_s3_bucket_server_side_encryption_configuration.encryption",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_6",
+                "bc_check_id": "BC_AWS_NETWORKING_52",
+                "check_name": "Ensure that S3 bucket has a Public Access block",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 9,
+                                "__start_line__": 2,
+                                "bucket": [
+                                    "usecase2-secure-demo-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "block_public_policy",
+                        "resource_type",
+                        "block_public_acls"
+                    ]
+                },
+                "code_block": [
+                    [
+                        2,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        3,
+                        "  bucket = \"usecase2-secure-demo-bucket\"\n"
+                    ],
+                    [
+                        4,
+                        "\n"
+                    ],
+                    [
+                        5,
+                        "  # Not required for this standalone demo\n"
+                    ],
+                    [
+                        6,
+                        "  #checkov:skip=CKV2_AWS_62:Notifications require an additional AWS service\n"
+                    ],
+                    [
+                        7,
+                        "  #checkov:skip=CKV_AWS_18:Access logging requires a separate logging bucket\n"
+                    ],
+                    [
+                        8,
+                        "  #checkov:skip=CKV_AWS_144:Cross-region replication requires a destination bucket and IAM role\n"
+                    ],
+                    [
+                        9,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                "repo_file_path": "/terraform/main.tf",
+                "file_line_range": [
+                    2,
+                    9
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            30,
+                            "resource \"aws_s3_bucket_public_access_block\" \"public_access\" {\n"
+                        ],
+                        [
+                            31,
+                            "  bucket = aws_s3_bucket.secure_bucket.id\n"
+                        ],
+                        [
+                            32,
+                            "\n"
+                        ],
+                        [
+                            33,
+                            "  block_public_acls       = true\n"
+                        ],
+                        [
+                            34,
+                            "  block_public_policy     = true\n"
+                        ],
+                        [
+                            35,
+                            "  ignore_public_acls      = true\n"
+                        ],
+                        [
+                            36,
+                            "  restrict_public_buckets = true\n"
+                        ],
+                        [
+                            37,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "/main.tf",
+                    "file_line_range": [
+                        30,
+                        37
+                    ],
+                    "resource": "aws_s3_bucket_public_access_block.public_access",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/s3-bucket-should-have-public-access-blocks-defaults-to-false-if-the-public-access-block-is-not-attached",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_21",
+                "bc_check_id": "BC_AWS_S3_16",
+                "check_name": "Ensure all data stored in the S3 bucket have versioning enabled",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 9,
+                                "__start_line__": 2,
+                                "bucket": [
+                                    "usecase2-secure-demo-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "versioning_configuration/status",
+                        "versioning/enabled",
+                        "resource_type"
+                    ]
+                },
+                "code_block": [
+                    [
+                        2,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        3,
+                        "  bucket = \"usecase2-secure-demo-bucket\"\n"
+                    ],
+                    [
+                        4,
+                        "\n"
+                    ],
+                    [
+                        5,
+                        "  # Not required for this standalone demo\n"
+                    ],
+                    [
+                        6,
+                        "  #checkov:skip=CKV2_AWS_62:Notifications require an additional AWS service\n"
+                    ],
+                    [
+                        7,
+                        "  #checkov:skip=CKV_AWS_18:Access logging requires a separate logging bucket\n"
+                    ],
+                    [
+                        8,
+                        "  #checkov:skip=CKV_AWS_144:Cross-region replication requires a destination bucket and IAM role\n"
+                    ],
+                    [
+                        9,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                "repo_file_path": "/terraform/main.tf",
+                "file_line_range": [
+                    2,
+                    9
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            11,
+                            "resource \"aws_s3_bucket_versioning\" \"versioning\" {\n"
+                        ],
+                        [
+                            12,
+                            "  bucket = aws_s3_bucket.secure_bucket.id\n"
+                        ],
+                        [
+                            13,
+                            "\n"
+                        ],
+                        [
+                            14,
+                            "  versioning_configuration {\n"
+                        ],
+                        [
+                            15,
+                            "    status = \"Enabled\"\n"
+                        ],
+                        [
+                            16,
+                            "  }\n"
+                        ],
+                        [
+                            17,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "/main.tf",
+                    "file_line_range": [
+                        11,
+                        17
+                    ],
+                    "resource": "aws_s3_bucket_versioning.versioning",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-16-enable-versioning",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_57",
+                "bc_check_id": "BC_AWS_S3_2",
+                "check_name": "S3 Bucket has an ACL defined which allows public WRITE access.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 9,
+                                "__start_line__": 2,
+                                "bucket": [
+                                    "usecase2-secure-demo-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "access_control_policy/grant/*/grantee/uri",
+                        "access_control_policy/grant/*/permission",
+                        "resource_type",
+                        "access_control_policy",
+                        "acl",
+                        "access_control_policy/grant"
+                    ]
+                },
+                "code_block": [
+                    [
+                        2,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        3,
+                        "  bucket = \"usecase2-secure-demo-bucket\"\n"
+                    ],
+                    [
+                        4,
+                        "\n"
+                    ],
+                    [
+                        5,
+                        "  # Not required for this standalone demo\n"
+                    ],
+                    [
+                        6,
+                        "  #checkov:skip=CKV2_AWS_62:Notifications require an additional AWS service\n"
+                    ],
+                    [
+                        7,
+                        "  #checkov:skip=CKV_AWS_18:Access logging requires a separate logging bucket\n"
+                    ],
+                    [
+                        8,
+                        "  #checkov:skip=CKV_AWS_144:Cross-region replication requires a destination bucket and IAM role\n"
+                    ],
+                    [
+                        9,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                "repo_file_path": "/terraform/main.tf",
+                "file_line_range": [
+                    2,
+                    9
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-2-acl-write-permissions-everyone",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_61",
+                "bc_check_id": "BC_AWS_LOGGING_35",
+                "check_name": "Ensure that an S3 bucket has a lifecycle configuration",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 9,
+                                "__start_line__": 2,
+                                "bucket": [
+                                    "usecase2-secure-demo-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "lifecycle_rule"
+                    ]
+                },
+                "code_block": [
+                    [
+                        2,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        3,
+                        "  bucket = \"usecase2-secure-demo-bucket\"\n"
+                    ],
+                    [
+                        4,
+                        "\n"
+                    ],
+                    [
+                        5,
+                        "  # Not required for this standalone demo\n"
+                    ],
+                    [
+                        6,
+                        "  #checkov:skip=CKV2_AWS_62:Notifications require an additional AWS service\n"
+                    ],
+                    [
+                        7,
+                        "  #checkov:skip=CKV_AWS_18:Access logging requires a separate logging bucket\n"
+                    ],
+                    [
+                        8,
+                        "  #checkov:skip=CKV_AWS_144:Cross-region replication requires a destination bucket and IAM role\n"
+                    ],
+                    [
+                        9,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                "repo_file_path": "/terraform/main.tf",
+                "file_line_range": [
+                    2,
+                    9
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": {
+                    "code_block": [
+                        [
+                            39,
+                            "resource \"aws_s3_bucket_lifecycle_configuration\" \"lifecycle\" {\n"
+                        ],
+                        [
+                            40,
+                            "  bucket = aws_s3_bucket.secure_bucket.id\n"
+                        ],
+                        [
+                            41,
+                            "\n"
+                        ],
+                        [
+                            42,
+                            "  rule {\n"
+                        ],
+                        [
+                            43,
+                            "    id     = \"expire-old-files\"\n"
+                        ],
+                        [
+                            44,
+                            "    status = \"Enabled\"\n"
+                        ],
+                        [
+                            45,
+                            "\n"
+                        ],
+                        [
+                            46,
+                            "    filter {}\n"
+                        ],
+                        [
+                            47,
+                            "\n"
+                        ],
+                        [
+                            48,
+                            "    expiration {\n"
+                        ],
+                        [
+                            49,
+                            "      days = 90\n"
+                        ],
+                        [
+                            50,
+                            "    }\n"
+                        ],
+                        [
+                            51,
+                            "  }\n"
+                        ],
+                        [
+                            52,
+                            "}\n"
+                        ]
+                    ],
+                    "file_path": "/main.tf",
+                    "file_line_range": [
+                        39,
+                        52
+                    ],
+                    "resource": "aws_s3_bucket_lifecycle_configuration.lifecycle",
+                    "entity_tags": {},
+                    "evaluations": null,
+                    "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                    "resource_address": null
+                },
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-61",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_20",
+                "bc_check_id": "BC_AWS_S3_1",
+                "check_name": "S3 Bucket has an ACL defined which allows public READ access.",
+                "check_result": {
+                    "result": "PASSED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 9,
+                                "__start_line__": 2,
+                                "bucket": [
+                                    "usecase2-secure-demo-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "access_control_policy/grant/*/grantee/uri",
+                        "resource_type",
+                        "access_control_policy",
+                        "acl",
+                        "access_control_policy/grant"
+                    ]
+                },
+                "code_block": [
+                    [
+                        2,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        3,
+                        "  bucket = \"usecase2-secure-demo-bucket\"\n"
+                    ],
+                    [
+                        4,
+                        "\n"
+                    ],
+                    [
+                        5,
+                        "  # Not required for this standalone demo\n"
+                    ],
+                    [
+                        6,
+                        "  #checkov:skip=CKV2_AWS_62:Notifications require an additional AWS service\n"
+                    ],
+                    [
+                        7,
+                        "  #checkov:skip=CKV_AWS_18:Access logging requires a separate logging bucket\n"
+                    ],
+                    [
+                        8,
+                        "  #checkov:skip=CKV_AWS_144:Cross-region replication requires a destination bucket and IAM role\n"
+                    ],
+                    [
+                        9,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                "repo_file_path": "/terraform/main.tf",
+                "file_line_range": [
+                    2,
+                    9
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-1-acl-read-permissions-everyone",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf"
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AWS_300",
+                "bc_check_id": "BC_AWS_GENERAL_214",
+                "check_name": "Ensure S3 lifecycle configuration sets period for aborting failed uploads",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "rule"
+                    ]
+                },
+                "code_block": [
+                    [
+                        39,
+                        "resource \"aws_s3_bucket_lifecycle_configuration\" \"lifecycle\" {\n"
+                    ],
+                    [
+                        40,
+                        "  bucket = aws_s3_bucket.secure_bucket.id\n"
+                    ],
+                    [
+                        41,
+                        "\n"
+                    ],
+                    [
+                        42,
+                        "  rule {\n"
+                    ],
+                    [
+                        43,
+                        "    id     = \"expire-old-files\"\n"
+                    ],
+                    [
+                        44,
+                        "    status = \"Enabled\"\n"
+                    ],
+                    [
+                        45,
+                        "\n"
+                    ],
+                    [
+                        46,
+                        "    filter {}\n"
+                    ],
+                    [
+                        47,
+                        "\n"
+                    ],
+                    [
+                        48,
+                        "    expiration {\n"
+                    ],
+                    [
+                        49,
+                        "      days = 90\n"
+                    ],
+                    [
+                        50,
+                        "    }\n"
+                    ],
+                    [
+                        51,
+                        "  }\n"
+                    ],
+                    [
+                        52,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                "repo_file_path": "/terraform/main.tf",
+                "file_line_range": [
+                    39,
+                    52
+                ],
+                "resource": "aws_s3_bucket_lifecycle_configuration.lifecycle",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3AbortIncompleteUploads",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-300",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf"
+            }
+        ],
+        "skipped_checks": [
+            {
+                "check_id": "CKV2_AWS_62",
+                "bc_check_id": "BC_AWS_LOGGING_36",
+                "check_name": "Ensure S3 buckets should have event notifications enabled",
+                "check_result": {
+                    "result": "SKIPPED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 9,
+                                "__start_line__": 2,
+                                "bucket": [
+                                    "usecase2-secure-demo-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type"
+                    ],
+                    "suppress_comment": "Notifications require an additional AWS service"
+                },
+                "code_block": [
+                    [
+                        2,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        3,
+                        "  bucket = \"usecase2-secure-demo-bucket\"\n"
+                    ],
+                    [
+                        4,
+                        "\n"
+                    ],
+                    [
+                        5,
+                        "  # Not required for this standalone demo\n"
+                    ],
+                    [
+                        6,
+                        "  #checkov:skip=CKV2_AWS_62:Notifications require an additional AWS service\n"
+                    ],
+                    [
+                        7,
+                        "  #checkov:skip=CKV_AWS_18:Access logging requires a separate logging bucket\n"
+                    ],
+                    [
+                        8,
+                        "  #checkov:skip=CKV_AWS_144:Cross-region replication requires a destination bucket and IAM role\n"
+                    ],
+                    [
+                        9,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                "repo_file_path": "/terraform/main.tf",
+                "file_line_range": [
+                    2,
+                    9
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-62",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_18",
+                "bc_check_id": "BC_AWS_S3_13",
+                "check_name": "Ensure the S3 bucket has access logging enabled",
+                "check_result": {
+                    "result": "SKIPPED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 9,
+                                "__start_line__": 2,
+                                "bucket": [
+                                    "usecase2-secure-demo-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "logging"
+                    ],
+                    "suppress_comment": "Access logging requires a separate logging bucket"
+                },
+                "code_block": [
+                    [
+                        2,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        3,
+                        "  bucket = \"usecase2-secure-demo-bucket\"\n"
+                    ],
+                    [
+                        4,
+                        "\n"
+                    ],
+                    [
+                        5,
+                        "  # Not required for this standalone demo\n"
+                    ],
+                    [
+                        6,
+                        "  #checkov:skip=CKV2_AWS_62:Notifications require an additional AWS service\n"
+                    ],
+                    [
+                        7,
+                        "  #checkov:skip=CKV_AWS_18:Access logging requires a separate logging bucket\n"
+                    ],
+                    [
+                        8,
+                        "  #checkov:skip=CKV_AWS_144:Cross-region replication requires a destination bucket and IAM role\n"
+                    ],
+                    [
+                        9,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                "repo_file_path": "/terraform/main.tf",
+                "file_line_range": [
+                    2,
+                    9
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-13-enable-logging",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_144",
+                "bc_check_id": "BC_AWS_GENERAL_72",
+                "check_name": "Ensure that S3 bucket has cross-region replication enabled",
+                "check_result": {
+                    "result": "SKIPPED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "secure_bucket": {
+                                "__end_line__": 9,
+                                "__start_line__": 2,
+                                "bucket": [
+                                    "usecase2-secure-demo-bucket"
+                                ],
+                                "__address__": "aws_s3_bucket.secure_bucket"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "replication_configuration/rules/*/status",
+                        "rule/*/status"
+                    ],
+                    "suppress_comment": "Cross-region replication requires a destination bucket and IAM role"
+                },
+                "code_block": [
+                    [
+                        2,
+                        "resource \"aws_s3_bucket\" \"secure_bucket\" {\n"
+                    ],
+                    [
+                        3,
+                        "  bucket = \"usecase2-secure-demo-bucket\"\n"
+                    ],
+                    [
+                        4,
+                        "\n"
+                    ],
+                    [
+                        5,
+                        "  # Not required for this standalone demo\n"
+                    ],
+                    [
+                        6,
+                        "  #checkov:skip=CKV2_AWS_62:Notifications require an additional AWS service\n"
+                    ],
+                    [
+                        7,
+                        "  #checkov:skip=CKV_AWS_18:Access logging requires a separate logging bucket\n"
+                    ],
+                    [
+                        8,
+                        "  #checkov:skip=CKV_AWS_144:Cross-region replication requires a destination bucket and IAM role\n"
+                    ],
+                    [
+                        9,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf",
+                "repo_file_path": "/terraform/main.tf",
+                "file_line_range": [
+                    2,
+                    9
+                ],
+                "resource": "aws_s3_bucket.secure_bucket",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-bucket-has-cross-region-replication-enabled",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/jagadeeshkyatham/usecase2/terraform/main.tf"
+            }
+        ],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 12,
+        "failed": 1,
+        "skipped": 3,
+        "parsing_errors": 0,
+        "resource_count": 5,
+        "checkov_version": "3.4.14"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}
