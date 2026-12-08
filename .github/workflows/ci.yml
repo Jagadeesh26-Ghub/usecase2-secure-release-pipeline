@@ -28,6 +28,16 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Verify deployment secret
+        env:
+          APP_API_KEY: ${{ secrets.APP_API_KEY }}
+        run: |
+          if [ -z "$APP_API_KEY" ]; then
+            echo "Required secret is missing"
+            exit 1
+          fi
+          echo "Deployment secret is configured"
+
       - name: Run tests
         run: python -m pytest -v
 
